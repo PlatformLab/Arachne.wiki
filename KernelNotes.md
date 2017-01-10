@@ -90,8 +90,6 @@
 
     for i in $(cat cgroup.procs ); do echo $i > AllOthers/cgroup.procs ; done
     - Let's see what we didn't move. Are they are kernel workers?
-    ps -Ao "%U,%p,%a" | grep -f cgroup.procs  | wc -l
-    - This does not work because grep is literally looking for patterns.
     ps -Ao "%U,%p,%a" | grep -w -f <(cat cgroup.procs | awk '{print $1","}')  | wc -l
     ps -Ao "%U,%p,%a" | grep -w -f <(cat cgroup.procs | awk '{print $1","}')  | less
 
