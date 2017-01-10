@@ -85,7 +85,7 @@
     cd AllOthers
     echo 0 > cpuset.cpus
     echo 0 > cpuset.mems
-    echo $$ > AllOthers/cgroup.procs
+    echo $$ > cgroup.procs
 
 ## Attempt to assign *all* processes to a single-cpuset
 
