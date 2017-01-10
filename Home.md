@@ -8,6 +8,11 @@ If you are interested in trying out Arachne, please see the [public introduction
  - [Tasks](Tasks)
  - [Contributions](Contributions)
 
+## Misc
+
+ - [Notes on working in the kernel](KernelNotes)
+
+
 ## Questions to answer for kernel module
  - Where are all the different priority levels in the kernel?
     - We need to know so that the new scheduler class's priority falls between
