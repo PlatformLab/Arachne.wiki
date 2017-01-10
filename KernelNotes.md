@@ -80,11 +80,12 @@
 
 ## Assign processes to a cpuset
 
-   cd /sys/fs/cgroup/cpuset
-   mkdir AllOthers
-   echo 0 > cpuset.cpus
-   echo 0 > cpuset.mems
-   echo $$ > AllOthers/cgroup.procs
+    cd /sys/fs/cgroup/cpuset
+    mkdir AllOthers
+    cd AllOthers
+    echo 0 > cpuset.cpus
+    echo 0 > cpuset.mems
+    echo $$ > AllOthers/cgroup.procs
 
 ## Attempt to assign *all* processes to a single-cpuset
 
