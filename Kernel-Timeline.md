@@ -1,5 +1,4 @@
-# Kernel
-## Project Components
+# Project Components
 * Evaluate impact of in-kernel threads
   - Time estimate: 1 week
 * Core exclusivity of non-kernel threads
@@ -10,14 +9,14 @@
 * Load balancing between applications based on priorities
   - Time estimate: 2 weeks for either in or out of kernel (I hope)
 
-## Experiments
+# Experiments
 * Try different policies for how the kernel arbitrates between applications
 * Run a CPU-bound workload and look at /sys/kernel/debug/tracing information for what's happening in the kernel.
   - Future: try different workloads based on kernel documentation
 * RAMCloud micro-benchmark (can we reduce tail latency?)
   - Underloaded latency test (do we still get 100us jitter?)
 
-## Questions to Answer
+# Questions to Answer
 * What is the easiest way to remove kernel jitter?
   - Augment cgroups
   - Implementing a scheduler class
