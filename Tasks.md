@@ -19,9 +19,11 @@
     - YCSB Workloads A and F.
         - Stephen and John both ran them.
         - YCSB Repo has a README file.
+    - Microbenchmarks
+    - Scale-up and scale-down workloads to show the performance of core ramp-up and ramp-down
     - Non-RAMCloud workload involving core arbitration between multiple processes sharing a machine.
  5. Writing a first draft of the paper.
- 6. Benchmark competing systems like as uThreads to see how well we compare.
+ 6. Benchmark competing systems such as uThreads to see how well we compare.
     Golang is well-known, so we may want to benchmark against that as well.
  7. Try an Arachne integration with a third-party application.
  8. Design a clean interface for application to specify core constraints.
