@@ -11,6 +11,7 @@ If you are interested in trying out Arachne, please see the [public introduction
 ## Misc
 
  - [Notes on working in the kernel](KernelNotes)
+ - [Extracting information about hardware](Extracting-hardware-information-from-the-kernel)
 
 
 ## Questions to answer for kernel module
