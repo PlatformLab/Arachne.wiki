@@ -95,15 +95,17 @@
     ps -Ao "%U,%p,%a" | grep -w -f <(cat cgroup.procs | awk '{print $1","}')  | less
 
 ## Create a few exclusive cpusets
-mkdir Exclusive1
-echo 1 < cpuset.cpus
-echo 0 < cpuset.mems
-mkdir Exclusive2
-echo 2 < cpuset.cpus
-echo 0 < cpuset.mems
-mkdir Exclusive3
-echo 3 < cpuset.cpus
-echo 0 < cpuset.mems
+    mkdir Exclusive1
+    echo 1 < cpuset.cpus
+    echo 0 < cpuset.mems
+
+    mkdir Exclusive2
+    echo 2 < cpuset.cpus
+    echo 0 < cpuset.mems
+
+    mkdir Exclusive3
+    echo 3 < cpuset.cpus
+    echo 0 < cpuset.mems
 
 ## Forcing cores offline
 
