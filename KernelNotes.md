@@ -127,3 +127,4 @@
     https://www.quora.com/How-do-I-implement-different-task-scheduling-algorithms-in-the-Linux-Kernel
     http://stackoverflow.com/questions/3086864/how-to-create-a-new-linux-kernel-scheduler
     http://unix.stackexchange.com/questions/46077/where-to-download-linux-kernel-source-code-of-a-specific-version
+    http://serverfault.com/questions/227920/is-it-possible-to-tell-which-cpus-are-hyperthreads-of-the-same-core
