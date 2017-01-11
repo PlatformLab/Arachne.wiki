@@ -96,16 +96,16 @@
 
 ## Create a few exclusive cpusets
     mkdir Exclusive1
-    echo 1 < Exclusive1/cpuset.cpus
-    echo 0 < Exclusive1/cpuset.mems
+    echo 1 > Exclusive1/cpuset.cpus
+    echo 0 > Exclusive1/cpuset.mems
 
     mkdir Exclusive2
-    echo 2 < Exclusive2/cpuset.cpus
-    echo 0 < Exclusive2/cpuset.mems
+    echo 2 > Exclusive2/cpuset.cpus
+    echo 0 > Exclusive2/cpuset.mems
 
     mkdir Exclusive3
-    echo 3 < Exclusive3/cpuset.cpus
-    echo 0 < Exclusive3/cpuset.mems
+    echo 3 > Exclusive3/cpuset.cpus
+    echo 0 > Exclusive3/cpuset.mems
 
 ## Forcing cores offline
 
