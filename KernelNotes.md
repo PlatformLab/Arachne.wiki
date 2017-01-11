@@ -29,7 +29,7 @@
        GRUB_DEFAULT="Advanced options for Debian GNU/Linux>Debian GNU/Linux, with Linux 3.16.39-hellosyscall+"
        Run `sudo update-grub`
 
-# Establishing shared-memory communication with UserSpace
+## Establishing shared-memory communication with UserSpace
 
     1. Read a value from the user's address space using `copy_from_user`.
     2. Write a value to the user's address space using `copy_to_user`.
@@ -37,7 +37,7 @@
        looking at output of `dpkg --list | grep linux-image`.
 
 
-# Establishing core isolation
+## Establishing core isolation
 
     1. Read the list of in-kernel threads that might introduce jitter.
         - There is a reference to eHCA infiniband which looks like an IBM brand
@@ -93,6 +93,10 @@
     - Let's see what we didn't move. Are they are kernel workers?
     ps -Ao "%U,%p,%a" | grep -w -f <(cat cgroup.procs | awk '{print $1","}')  | wc -l
     ps -Ao "%U,%p,%a" | grep -w -f <(cat cgroup.procs | awk '{print $1","}')  | less
+
+## Forcing cores offline
+
+    echo 0 > /sys/devices/system/cpu/cpuN/online
 
 ## References
 
