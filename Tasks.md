@@ -18,3 +18,7 @@
  7. Try an Arachne integration with a third-party application.
  8. Addressed issue of hyperthreads.
     - Want to expose all of the performance-critical stuff for the application.
+
+## In-Progress Tasks
+
+    3, 1, 6, 7
