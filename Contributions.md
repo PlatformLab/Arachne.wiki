@@ -9,6 +9,7 @@
       concurrency (number of user threads)
     - Kernel has to ask permission to take cores back - Application gets some
       control over when it releases cores.
+    - Core arbitration with requested core counts at different priority levels
  - Efficient handling of blocking IO. Solving a traditional problem with
    user-level thread schedulers.
 
