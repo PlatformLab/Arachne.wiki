@@ -112,6 +112,9 @@
 
     echo 0 > /sys/devices/system/cpu/cpuN/online
 
+## Watch interrupts happen in real-time
+    watch -n0.1 --no-title cat /proc/interrupts
+
 ## References
 
     https://www.debian.org/releases/jessie/i386/ch08s06.html.en
@@ -142,3 +145,5 @@
     http://stackoverflow.com/questions/3086864/how-to-create-a-new-linux-kernel-scheduler
     http://unix.stackexchange.com/questions/46077/where-to-download-linux-kernel-source-code-of-a-specific-version
     http://serverfault.com/questions/227920/is-it-possible-to-tell-which-cpus-are-hyperthreads-of-the-same-core
+
+    http://unix.stackexchange.com/questions/8699/is-there-a-utility-that-interprets-proc-interrupts-data-in-time
