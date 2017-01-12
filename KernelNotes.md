@@ -89,8 +89,9 @@
 
 ## Attempt to assign *all* processes to a single-cpuset
 
+    # The command below will move all processes that can be moved, and return errors for the remainder.
     for i in $(cat cgroup.procs ); do echo $i > AllOthers/cgroup.procs ; done
-    - Let's see what we didn't move. Are they are kernel workers?
+    # Below, we count and view the processes that we failed to move and observe that they should all be in-kernel processes.
     ps -Ao "%U,%p,%a" | grep -w -f <(cat cgroup.procs | awk '{print $1","}')  | wc -l
     ps -Ao "%U,%p,%a" | grep -w -f <(cat cgroup.procs | awk '{print $1","}')  | less
 
