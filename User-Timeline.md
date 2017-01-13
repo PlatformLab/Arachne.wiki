@@ -1,0 +1,43 @@
+# Project Components
+ - Scaling number of cores
+   - Ramp up mechanism.
+   - Ramp up detection.
+   - Ramp down mechanism
+   - Ramp down detection
+ - Asynchronous IO
+    - Simplify the uThreads approach to be more efficient and clean for
+      Arachne's use case
+ - Tooling
+   - Cache miss cost estimator.
+   - Pairwise cross-core communication cost.
+
+# Benchmarking
+ - MicroBenchmarks
+     - Cost of block & signal
+     - Cost of wait & notify
+     - Cost of thread creation
+     - Cost of no-opt yield
+     - Cost of yielding
+ - RAMCloud
+    - ClusterPerf::writeThroughput
+    - indexing benchmarks
+    - YCSB Workloads A and F
+ - Misc
+    - uThreads webserver throughput and latency
+    - Golang thread 
+
+# Experiments
+ - Evaluate performance effect of putting a worker thread and dispatch thread
+   on the same core to improve latency in the unloaded case.
+
+# Questions to Answer
+ - Why is limiting throughput in RAMCloud under Arachne?
+ - What is increasing latency in RAMCLoud under Arachne?
+ - What are the factors that contribute to the high cost of thread creations on
+   a multi-socket machine such as on CloudLab?
+ - How much of Arachne's costs are accounted for by cache coherency?
+
+# Top priority items
+ - P0: Tooling for cache performance understanding
+ - P0: Understanding performance in RAMCloud benchmarks.
+ - P1: Design the interface with the core arbiter.
