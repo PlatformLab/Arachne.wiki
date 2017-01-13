@@ -7,7 +7,6 @@ If you are interested in trying out Arachne, please see the [public introduction
 
  - [Tasks](Tasks)
  - [Contributions](Contributions)
-
  - [Kernel Timeline](Kernel Timeline)
  - [User Timeline](User Timeline)
 
