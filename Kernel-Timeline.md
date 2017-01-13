@@ -1,13 +1,17 @@
 # Project Components
 * Evaluate impact of in-kernel threads
-  - Time estimate: 1 week
-* Core exclusivity of non-kernel threads
-  - Time estimate: already done if using cpusets, otherwise 2 weeks
+  - Time estimate: 1 day
+* Core arbiter
+  - Simple arbiter that can handle a single application
+    - Time estimate: 1 week
+  - Slightly less simple arbiter that has an easy policy for arbitrating two applications
+    - Time estimate: 2 weeks
+  - Full-fledged arbiter
+    - Time estimate: 2 weeks
 * Core exclusivity of kernel threads
-  - Time estimate: 1 week for investigation/understanding what the kernel threads are doing; after that unknown
+  - Time estimate: deferred
 * Blocking IO
-* Load balancing between applications based on priorities
-  - Time estimate: 2 weeks for either in or out of kernel (I hope)
+  - deferred
 
 # Experiments
 * Try different policies for how the kernel arbitrates between applications
@@ -15,6 +19,7 @@
   - Future: try different workloads based on kernel documentation
 * RAMCloud micro-benchmark (can we reduce tail latency?)
   - Underloaded latency test (do we still get 100us jitter?)
+* Continuously poll rtsc to look for differences in timing caused by the kernel
 
 # Questions to Answer
 * What is the easiest way to remove kernel jitter?
@@ -25,7 +30,7 @@
 * Should load balancing based on priorities be in or out of kernel?
 
 # Top priority items
-* P0: Figure out whether we need to move kernel threads at all (if not, then we probably don't need a kernel module)
-* P0: Implement user component that enables exclusivity (makes experimentation easier)
+* P0: write trivial arbiter
+* P1: design arbitration policy
 * P1: Priority policy experiment design
 * P1: Design for RAMCloud benchmark
