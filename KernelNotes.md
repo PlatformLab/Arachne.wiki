@@ -78,6 +78,9 @@
 
     /sys/fs/cgroup/cpuset
 
+## Remove a cpuset
+    rmdir Directory
+
 ## Assign processes to a cpuset
 
     cd /sys/fs/cgroup/cpuset
