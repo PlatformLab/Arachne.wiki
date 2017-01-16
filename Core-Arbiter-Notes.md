@@ -11,14 +11,13 @@ The core arbiter sits between the Arachne library and the kernel, and decides ho
 ## Talking to the arbiter
 * Use a pipe to talk to the arbiter
 * `setNumCores(priorityArray[])`: Given an array of the number of cores to allocate at each priority, the arbiter will asynchronously wake up the requested number of threads from their calls to `blockUntilCoreAvailable` and allow them to run on individual cores
+* `blockUntilCoreAvailable(coreInfoSharedMemoryPtr)`: Adds the calling thread to the arbiter's internal list of sleeping threads that it will wake up and run when a core becomes available. The shared memory pointer is used to tell the application which core this thread is running on (it should point to a thread local variable) after this call returns.
 
 ## Reading from the arbiter
 * Use a shared memory page to read from the arbiter (makes polling efficient).
 * This page tells the application how many threads it is currently allowed to run.
 
 # Internals
-* `blockUntilCoreAvailable(coreInfoSharedMemoryPtr)`: Adds the calling thread to the arbiter's internal list of sleeping threads that it will wake up and run when a core becomes available. The shared memory pointer is used to tell the application which core this thread is running on (it should point to a thread local variable) after this call returns.
-* 
 
 ## Arachne Side
 The Arachne library creates n+k kernel threads (using `std::thread`), where n is the number of cores and k is some extra number of cores to have in reserve in case of blocking system calls. It adds more threads to the pool if it ever runs out. Each thread will have the following main loop:
