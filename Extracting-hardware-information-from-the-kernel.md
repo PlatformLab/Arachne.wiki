@@ -9,3 +9,4 @@
  - Extract information about hypertwins
 
         cat /sys/devices/system/cpu/cpu0/topology/thread_siblings_list
+        cat /sys/devices/system/cpu/cpu0/topology/core_id
