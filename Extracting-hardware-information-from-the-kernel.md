@@ -10,3 +10,8 @@
 
         cat /sys/devices/system/cpu/cpu0/topology/thread_siblings_list
         cat /sys/devices/system/cpu/cpu0/topology/core_id
+
+ - Get number of online CPUs vs total configured CPUs
+
+        getconf _NPROCESSORS_ONLN
+        getconf _NPROCESSORS_CONF
