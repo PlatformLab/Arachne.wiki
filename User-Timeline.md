@@ -40,6 +40,7 @@
 # Top priority items
  - P0: Tooling for cache performance understanding
  - P0: Understanding performance in RAMCloud benchmarks.
+ - P1: Understanding microbenchmark performance on CloudLab machines.
  - P1: Design the interface with the core arbiter.
  - P2: Revising Thesis proposal.
  - P2: Start writing paper.
