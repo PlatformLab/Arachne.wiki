@@ -22,6 +22,7 @@
     - ClusterPerf::writeThroughput
     - indexing benchmarks
     - YCSB Workloads A and F
+    - TPC-C Transaction Benchmarks
  - Misc
     - uThreads webserver throughput and latency
     - Golang thread 
