@@ -40,6 +40,7 @@ The core arbiter sits between the Arachne library and the kernel, and decides ho
 
 # Arachne Side
 The Arachne library creates as many threads as there are cores. Each thread has the following main loop:
+
     while (true):
         blockUntilCoreAvailable()
         run until the arbiter tells us via shared memory that we should yield
