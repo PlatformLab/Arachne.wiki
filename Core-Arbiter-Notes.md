@@ -8,10 +8,11 @@ The core arbiter sits between the Arachne library and the kernel, and decides ho
 # Communication
 ## Talking to the arbiter
 * Use a domain socket to talk to the arbiter
+* `connect(...)`: Use at startup to establish connection with Arbiter
 * `setNumCores(priorityArray[])`: Given an array of the number of cores to allocate at each priority, the arbiter will allocate a certain number and communicate to the application via its shared memory page how many it has.
   - `send(processId, priorities)`
 * `blockUntilCoreAvailable()`: Called by individual threads
-  - `connect(socket stuff)`: Used one time only to establish a connection with the Arbiter.
+  - `connect(...)`: Used one time only to establish a connection with the Arbiter.
   - `send(threadId, processId)`: Tells the arbiter that the given process has a thread that is going to block until given a core.
   - `recv()`: Blocks the caller until the arbiter decides to give the application a core (it's important that `send` be called first so the Arbiter is aware of the processId/threadId relationship)
 
