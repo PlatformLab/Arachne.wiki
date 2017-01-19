@@ -46,5 +46,5 @@ The Arachne library creates as many threads as there are cores. Each thread has 
         run until the arbiter tells us via shared memory that we should yield
 
 # Questions
-* Shared memory structure?
+* Shared memory structure (one page per process?)
 * Arbitration policy?
