@@ -8,10 +8,12 @@ The core arbiter sits between the Arachne library and the kernel, and decides ho
 # Communication
 ## Talking to the arbiter
 * Use a domain socket (pipe) to talk to the arbiter
-* `setNumCores(priorityArray[])`: Given an array of the number of cores to allocate at each priority, the arbiter will allocate a certain number and communicate to the application via its shared memory page how many it has. 
-* `send(threadId)`: Tells the arbiter which application a given thread is associated with.
-  - Implementation detail: Communication over the socket will have to include the process id as well as the thread id.
-* `recv(threadId)`: Blocks the caller until the arbiter decides to give the application a core (must have previously used `send` saying which application it belongs to).
+* `setNumCores(priorityArray[])`: Given an array of the number of cores to allocate at each priority, the arbiter will allocate a certain number and communicate to the application via its shared memory page how many it has.
+* `blockUntilCoreAvailable()`
+  - `connect(socket stuff)`: Used one time only to establish a connection with the Arbiter.
+  - `send(threadId, processId)`: Tells the arbiter that the given process has a thread that is going to block until given a core.
+  - `recv()`: Blocks the caller until the arbiter decides to give the application a core (it's important that `send` be called first so the Arbiter is aware of the processId/threadId relationship)
+  - Abstracted away with `blockUntilCoreAvailable()` function available in the Arbiter code
 
 ## Reading from the arbiter
 * Use a shared memory page to read from the arbiter (makes polling efficient).
@@ -19,16 +21,27 @@ The core arbiter sits between the Arachne library and the kernel, and decides ho
 
 # Internals
 ## Arbitration Loop
-    create a domain socket for communication with applications (`appSocket`)
-    initialize set of sockets to `epoll` on to contain just `appSocket`
+    create a domain socket for communication with applications (appSocket)
+    initialize set of sockets to epoll on to contain just appSocket's file descriptor
     while (true):
-        
+        epoll (blocking)
+        if new thread is joining the pool:
+            add new file descriptor to epoll list
+        else (setNumCores request):
+            decide on how many cores to grant
+            add threads to appropriate cpusets
+            write to shared memory page
+            send(coreId) to a blocked thread that belongs to the requesting application
 
 ## Arbitration Policy
 * If an application does not give up a core in a timely manner when asked to, the arbiter demotes threads by putting them in the cpuset with itself and all the other non-Arachne threads.
+* TODO: come up with a more detailed policy
 
-## Arachne Side
-The Arachne library only creates as many threads as the arbiter has said it has available. When it notices via the shared memory with the arbiter that it needs to give back some number of cores, it will choose which threads to stop.
+# Arachne Side
+The Arachne library creates as many threads as there are cores. Each thread has the following main loop:
+    while (true):
+        blockUntilCoreAvailable()
+        run until the arbiter tells us via shared memory that we should yield
 
 # Questions
 * Arbitration policy?
