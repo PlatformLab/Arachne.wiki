@@ -7,7 +7,7 @@ The core arbiter sits between the Arachne library and the kernel, and decides ho
 
 # Communication
 ## Talking to the arbiter
-* Use a domain socket (pipe) to talk to the arbiter
+* Use a domain socket to talk to the arbiter
 * `setNumCores(priorityArray[])`: Given an array of the number of cores to allocate at each priority, the arbiter will allocate a certain number and communicate to the application via its shared memory page how many it has.
   - `send(processId, priorities)`
 * `blockUntilCoreAvailable()`
