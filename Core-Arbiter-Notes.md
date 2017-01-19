@@ -27,9 +27,15 @@ The core arbiter sits between the Arachne library and the kernel, and decides ho
     initialize set of sockets to epoll on to contain just appSocket's file descriptor
     while (true):
         epoll (blocking)
-        if new thread is joining the pool:
+        if new application joining:
+            ...
+        else if new thread is joining the pool:
             add new file descriptor to epoll list
-        else (setNumCores request):
+        else if put thread to sleep:
+            ...
+        else if timeout:
+            ....
+        else if setNumCores request:
             decide on how many cores to grant
             add threads to appropriate cpusets
             write to shared memory page
@@ -49,3 +55,4 @@ The Arachne library creates as many threads as there are cores. Each thread has 
 # Questions
 * Shared memory structure (one page per process)?
 * Arbitration policy?
+* How are we going to unit test?
