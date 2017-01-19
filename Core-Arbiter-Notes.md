@@ -19,6 +19,7 @@ The core arbiter sits between the Arachne library and the kernel, and decides ho
 ## Reading from the arbiter
 * Use a shared memory page to read from the arbiter (makes polling efficient).
 * This page tells the application which cores it has available.
+* Use `shm_open()`
 
 # Internals
 ## Arbitration Loop
