@@ -14,7 +14,6 @@ The core arbiter sits between the Arachne library and the kernel, and decides ho
   - `connect(socket stuff)`: Used one time only to establish a connection with the Arbiter.
   - `send(threadId, processId)`: Tells the arbiter that the given process has a thread that is going to block until given a core.
   - `recv()`: Blocks the caller until the arbiter decides to give the application a core (it's important that `send` be called first so the Arbiter is aware of the processId/threadId relationship)
-  - Abstracted away with `blockUntilCoreAvailable()` function available in the Arbiter code
 
 ## Reading from the arbiter
 * Use a shared memory page to read from the arbiter (makes polling efficient).
