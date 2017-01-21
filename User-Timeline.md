@@ -24,8 +24,8 @@
     - YCSB Workloads A and F
     - TPC-C
  - Misc
-    - Measure Kernel Jitter on a variety of machines
-    - Measure cross core communication cost on a variety of machines
+    - Measure Kernel Jitter on a variety of machines. DONE.
+    - Measure cross core communication cost on a variety of machines. DONE.
     - uThreads webserver throughput and latency
     - Golang thread 
 
