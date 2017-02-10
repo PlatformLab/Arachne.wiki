@@ -5,7 +5,7 @@ There are two sides to the core arbiter: a client and a server. The server runs 
 * `CoreArbiterClient(serverSocketPath)`: The constructor establishes connection with the server accepting connections at `serverSocketPath`.
 * `void setNumCores(requestedNumCores)`: Asks the server for `requestedNumCore` exclusive cores. If cores are available, the server will wake up blocked threads and place them each on their own exclusive core.
 * `void blockUntilCoreAvailable()`: Called by a thread that wants access to an exclusive core. This call blocks and only returns when the server has placed the thread on a core.
-* `int getCoreReleaseRequestCount()`: Returns the number of cores that the server wants back from this application. This will be at most the number of threads this application has running on exclusive cores.
+* `bool shouldReleaseCore()`: Returns true if the application needs to release a core. It is okay if this returns `true` to multiple threads, because `blockUntilCoreAvailable()` will check and increment the value of `coreReleaseCount` against the value of `coreReleaseRequestCount` in a critical section before actually blocking.
 * `int getOwnedCoreCount()`: Returns the number of cores the application currently owns. Note that this call is inherently racy. See problems section below.
 
 ## Server
