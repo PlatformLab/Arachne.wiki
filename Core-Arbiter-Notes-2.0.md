@@ -39,7 +39,9 @@ The thread can then inform the server that it's blocking and wait to receive a m
 
 # Problems
 * What if server is down?
+  * First thought: make every client operation a no-op. This isn't a good idea because you wouldn't be able to ramp down; `blockUntilCoreAvailable` wouldn't actually block any threads.
   * Could have the client fork and start up a server if it can't find one. If this fails, the client can throw an exception every time you try to do something.
+  * John prediction: "If there's no arbiter and there's no contention on cores (that we know of), why do we care?"
 * The application needs some sort of `getNumCores()` method to know how many cores it wants to ramp up/down to. Getting this number is inherently racy, but that wouldn't matter if the ramp up detection method was reliable and efficient. Threads could just check after acquiring a lock how many cores they have and whether they still need to ramp up/down. The issue with the current approach is that the thread may decide that it still needs to ramp up and therefore ask for more cores than it actually needs.
   * Possible solution: Prevent the client from calling setNumCores too often. This could be timing based (keep track of the last time the number of cores changed). Is there another heuristic we could use?
 
