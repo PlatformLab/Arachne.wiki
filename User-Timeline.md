@@ -10,6 +10,7 @@
  - Tooling
    - Cache miss cost estimator.
    - Pairwise cross-core communication cost.
+ - Priorities (Needed for Scaling `ClusterPerf::writeThroughput` although we could respond to Ping in dispatch as a workaround)
 
 # Benchmarking
  - MicroBenchmarks
@@ -19,7 +20,7 @@
      - Cost of no-opt yield
      - Cost of yielding
  - RAMCloud
-    - ClusterPerf::writeThroughput
+    - ClusterPerf::writeThroughput. IN PROGRESS.
     - indexing benchmarks
     - YCSB Workloads A and F
     - TPC-C
@@ -27,7 +28,7 @@
     - Measure Kernel Jitter on a variety of machines. DONE.
     - Measure cross core communication cost on a variety of machines. DONE.
     - uThreads webserver throughput and latency
-    - Golang thread 
+    - Golang thread. DONE.
 
 # Experiments
  - Evaluate performance effect of putting a worker thread and dispatch thread
