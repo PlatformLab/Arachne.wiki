@@ -1,24 +1,24 @@
-# Top-level API
+## Top-level API
 * Design: done
 
-# Communication between client and server
+## Communication between client and server
 * Design: done
 * Code: done
 * Unit tests: 3 days (in progress)
 
-# Basic Core Arbitration (one priority level, no preemption)
+## Basic Core Arbitration (one priority level, no preemption)
 * Design: done
 * Code: 2 days (in progress)
 * Unit tests: 1 day
 
-# Real Core Arbitration
+## Real Core Arbitration
 * Design: 2 days
 * Code: 5 days
 * Unit tests: 3 days
 
-# Arachne Integration
+## Arachne Integration
 We'll probably find bugs, so ~1 week
 
-# Testing
+## Testing
 * Syscall testing framework: done
 * Communication testing framework: 1 day (in progress)
