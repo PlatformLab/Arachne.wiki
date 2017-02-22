@@ -18,3 +18,7 @@
 
 # Arachne Integration
 We'll probably find bugs, so ~1 week
+
+# Testing
+* Syscall testing framework: done
+* Communication testing framework: 1 day (in progress)
