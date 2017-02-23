@@ -11,6 +11,9 @@
 * Code: 2 days (in progress; done except for cleanup when a thread exits)
 * Unit tests: 1 day
 
+## Only take cores when needed
+* 1 day
+
 ## Real Core Arbitration
 * Design: 2 days
 * Code: 5 days
