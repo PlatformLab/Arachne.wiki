@@ -1,6 +1,6 @@
 ## Client API
 * Design: done
-* Make client a singleton: < 1 day
+* Make client a singleton: done
 
 ## Communication between client and server
 * Design: done
