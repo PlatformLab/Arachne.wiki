@@ -21,6 +21,11 @@
 * Unit tests: 1 day
 
 ## Real Core Arbitration
+3 phases
+- multiple priority levels (sharing within level)
+- must have priority levels and moving threads to the unmanaged core
+- round-robin for must-haves (optional?)
+
 - *Before*:
   - Only one priority level, no threads are preempted until they voluntarily give up cores.
 - *After*:
