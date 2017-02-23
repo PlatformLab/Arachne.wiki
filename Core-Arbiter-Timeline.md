@@ -8,7 +8,7 @@
 
 ## Basic Core Arbitration (one priority level, no preemption)
 * Design: done
-* Code: 2 days (in progress)
+* Code: 2 days (in progress; done except for cleanup when a thread exits)
 * Unit tests: 1 day
 
 ## Real Core Arbitration
