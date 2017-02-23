@@ -35,12 +35,8 @@ Add priority levels and preemption.
      - Arachne ramps down by setting invoking `setNumCores()` with a fewer number of cores.
      - Arachne's main loop polls on `shouldReleaseCore()` and globally synchronizes to have one thread call `blockUntilCoreAvailable()`.
 
-
-## Testing
-* Syscall testing framework: done
-* Communication testing framework: 1 day (in progress)
-
 ## Benchmarking
 How quickly can we move threads around? (Take timestamps at application level)
 * 1 week (pessimistic because the numbers probably won't make sense)
+
 Other benchmarks?
