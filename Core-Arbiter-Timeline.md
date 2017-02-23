@@ -24,7 +24,7 @@
 - *Before*:
   - Only one priority level, no threads are preempted until they voluntarily give up cores.
 - *After*:
-  -Threads with higher priority will preempt lower priority, and the request to give up cores is enforced by a timer.
+  - Threads with higher priority will preempt lower priority, and the request to give up cores is enforced by a timer.
 * Design: 2 days
 * Code: 5 days
 * Unit tests: 3 days
