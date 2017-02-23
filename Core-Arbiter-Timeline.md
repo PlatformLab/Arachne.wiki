@@ -8,14 +8,15 @@
 * Unit tests: 3 days (in progress)
 
 ## Basic Core Arbitration (one priority level, no preemption)
-Before: Threads don't wake up from `blockUntilCoreAvailable`.
-After: If an application calls `setNumCores(n)`, `n` cores will wake up on exclusive cores when cores become available. No preemption.
+ - *Before*: Threads don't wake up from `blockUntilCoreAvailable`.
+ - *After*: If an application calls `setNumCores(n)`, `n` cores will wake up on exclusive cores when cores become available. No preemption.
 * Design: done
 * Code: 3 days (in progress; done except for cleanup when a thread exits)
 * Unit tests: 2 days
 
 ## Only take cores when needed
-Right now the server claims `n` cores at startup. Change it to only claim cores when needed and to give them back when not needed.
+ - *Before*: Core Arbiter takes over `n` cores at startup. 
+ - *After*: Core Arbiter takes over cores as needed and to gives them back to the kernel when not needed.
 * Code: 2 days
 * Unit tests: 1 day
 
@@ -26,7 +27,14 @@ Add priority levels and preemption.
 * Unit tests: 3 days
 
 ## Arachne Integration
-* We'll probably find bugs, so > 1 week
+ - *Before* 
+     - Arachne ramps up by creating kernel threads.
+     - Arachne ramps down by returning from the main kernel thread function.
+ - *After*
+     - Arachne ramps up by creating threads which call `blockUntilCoreAvailable()` and invoking `setNumCores()` with a larger number of cores.
+     - Arachne ramps down by setting invoking `setNumCores()` with a fewer number of cores.
+     - Arachne's main loop polls on `shouldReleaseCore()` and globally synchronizes to have one thread call `blockUntilCoreAvailable()`.
+
 
 ## Testing
 * Syscall testing framework: done
