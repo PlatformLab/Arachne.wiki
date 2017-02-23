@@ -11,8 +11,8 @@
  - *Before*: Threads don't wake up from `blockUntilCoreAvailable`.
  - *After*: If an application calls `setNumCores(n)`, `n` cores will wake up on exclusive cores when cores become available. No preemption.
 * Design: done
-* Code: 3 days (in progress; done except for cleanup when a thread exits)
-* Unit tests: 3 days
+* Code: done
+* Unit tests: 3 days (in progress)
 
 ## Only take cores when needed
  - *Before*: Core Arbiter takes over `n` cores at startup. 
