@@ -42,4 +42,5 @@ Add priority levels and preemption.
 
 ## Benchmarking
 How quickly can we move threads around? (Take timestamps at application level)
-* 1 week
+* 1 week (pessimistic because the numbers probably won't make sense)
+Other benchmarks?
