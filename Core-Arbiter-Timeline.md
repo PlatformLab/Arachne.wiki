@@ -1,4 +1,4 @@
-## Top-level API
+## Client API
 * Design: done
 
 ## Communication between client and server
