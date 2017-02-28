@@ -5,7 +5,6 @@ If you are interested in trying out Arachne, please see the [public introduction
 
 ## Paper Tracking
 
- - [Tasks](Tasks)
  - [Contributions](Contributions)
  - [Core Arbiter Timeline](Core Arbiter Timeline)
  - [User Timeline](User Timeline)
