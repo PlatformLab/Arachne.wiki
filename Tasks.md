@@ -8,11 +8,10 @@
     - Ramp up detection
     - Ramp down detection
     - First pass performance tuning on ramp-up and ramp down.
- 3. Kernel patch with new scheduler class up and running.
+ 3. Implement Core Arbiter
     - Initial design. DONE.
     - Core exclusivity - Excluding all other non-in-kernel threads
     - Core exclusivity - Evaluate impact of in-kernel threads
-    - Blocking IO handling.
     - Core exclusivity - Excluding even in-kernel threads
     - Load balancing between applications based on requested priorities
  4. Picking and running benchmarks for the evaluation.
