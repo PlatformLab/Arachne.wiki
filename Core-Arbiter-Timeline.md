@@ -34,17 +34,14 @@
 * Code: 5 days
 * Unit tests: 3 days
 
-## Arachne Integration
- - *Before* 
-     - Arachne ramps up by creating kernel threads.
-     - Arachne ramps down by returning from the main kernel thread function.
- - *After*
-     - Arachne ramps up by creating threads which call `blockUntilCoreAvailable()` and invoking `setNumCores()` with a larger number of cores.
-     - Arachne ramps down by setting invoking `setNumCores()` with a fewer number of cores.
-     - Arachne's main loop polls on `shouldReleaseCore()` and globally synchronizes to have one thread call `blockUntilCoreAvailable()`.
-
 ## Benchmarking
-How quickly can we move threads around? (Take timestamps at application level)
-* 1 week (pessimistic because the numbers probably won't make sense)
-
-Other benchmarks?
+ 1. How quickly can we move threads around? (Take timestamps at application level)
+  - 1 week (pessimistic because the numbers probably won't make sense)
+ 2. Application in which performance scales directly with the number of
+    cores available. For example, spawn threads at a variable
+    (user-controlled) rate and measure the latency and throughput of thread
+    completions as the number of dedicated cores changes.
+ 3. Interference of other apps on the unworthy core with the Core Arbiter.
+    - Run several CPU-bound tasks on the unworthy core along with the
+      Arbiter, and measure the effect on the arbiter's throughput and
+      latency.

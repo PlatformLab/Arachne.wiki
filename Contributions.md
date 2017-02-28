@@ -1,26 +1,35 @@
 ## List of Contributions
 
-### Core Contributions
- - Core-Aware scheduling - move the thread scheduling to user-level, and let
-   kernel allocate cores (arbitrate cores between apps)
-    - Mechanisms for scaling number of cores up and down concurrently with
-      application running.
-    - Reasonable Policies for relating the number of cores to logical
-      concurrency (number of user threads)
-    - Kernel has to ask permission to take cores back - Application gets some
-      control over when it releases cores.
-    - Core arbitration with requested core counts at different priority levels
- - Efficient handling of blocking IO. Solving a traditional problem with
-   user-level thread schedulers.
 
-### Usual benfits of User Threading
+### Ideas from Berkeley that we build on.
+ - Separation of Core Allocation from Thread Scheduling.
+
+### Our Claims
+ - Automatic core arbitration between application does not require complexity
+   of a new operating system.
+
+### Our Contributions
+ - Core Arbiter: A user application which allocates dedicated cores to various
+   applications and arbitrates between them at different priority levels.
+    - Graceful core preemption for non-cooperating application; no special
+      handling of critical sections needed.
+ - Arachne: A fast user-level thread scheduler.
+    - Examines its own concurrency to discover an efficient level of
+      parallelism.
+    - Negotiates with the Core Arbiter to automatically increase and decrease
+      the number of cores.
+    - Infers priorities from based on application behavior.
+
+### Usual benfits of Cooperative User Threading
  - Cheap context switches and synchronization primitives (block / signal /
    sleep/ lock/ cv, etc) reduce the need for applications to build their own
    synchronization out of atomic primitives.
  - Allow hundreds of user threads to run, and thereby make distributed resource
    deadlock very unlikely.
- - Allow application threads to run tasks to a good stopping point, rather than
-   getting preempted at random points.
+ - Allow application threads to run tasks until they block or voluntarily
+   yield, rather than getting preempted at random points.
 
-## Highlights
- - Reduced tail latency via core exclusion?
+### How do we deal with blocking IO?
+ - Arachne does not deal with blocking IO explicitly, but asynchronous system
+   calls and `epoll` are recommended approaches. This is the same approach used
+   by [uThreads](https://github.com/samanbarghi/uThreads).

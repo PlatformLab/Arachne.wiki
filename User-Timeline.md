@@ -1,50 +1,95 @@
-# Project Components
- - Scaling number of cores
-   - Ramp up mechanism.
-   - Ramp up detection.
-   - Ramp down mechanism
-   - Ramp down detection
- - Asynchronous IO
-    - Simplify the uThreads approach to be more efficient and clean for
-      Arachne's use case
- - Tooling
-   - Cache miss cost estimator.
-   - Pairwise cross-core communication cost.
- - Priorities (Needed for Scaling `ClusterPerf::writeThroughput` although we could respond to Ping in dispatch as a workaround)
+# Arachne Timeline
 
-# Benchmarking
- - MicroBenchmarks
-     - Cost of block & signal
-     - Cost of wait & notify
-     - Cost of thread creation
-     - Cost of no-opt yield
-     - Cost of yielding
+## Project Components
+
+## Scaling number of cores
+ - *Before*
+    - Arachne uses an over-eager heuristic for scaling up the number of cores,
+      and never scales down.
+ - *After*
+    - Arachne has benchmarked and well-tuned heuristic with appropriate
+      hysteresis for detecting load, and will properly scale the number of
+      cores up and down with offered load.
+ - Components
+     - Ramp up mechanism.
+     - Ramp up detection.
+     - Ramp down mechanism (including migration of long-running threads)
+     - Ramp down detection
+
+## Core Arbiter Integration
+ - *Before* 
+     - Arachne ramps up by creating kernel threads.
+     - Arachne ramps down by returning from the main kernel thread function.
+ - *After*
+     - Arachne ramps up by creating threads which call
+       `blockUntilCoreAvailable()` and invoking `setNumCores()` with a larger
+       number of cores.
+     - Arachne ramps down by setting invoking `setNumCores()` with a fewer
+       number of cores.
+     - Arachne's main loop polls on `shouldReleaseCore()` and globally
+       synchronizes to have one thread call `blockUntilCoreAvailable()`.
+
+## Benchmarks
  - RAMCloud
-    - ClusterPerf::writeThroughput. IN PROGRESS.
-    - indexing benchmarks
+    - ClusterPerf::writeThroughput.
+        - How much greater write throughput can RAMCloud support with Arachne,
+          and what are the remaining bottlenecks?
+    - Indexing benchmarks
     - YCSB Workloads A and F
     - TPC-C
- - Misc
-    - Measure Kernel Jitter on a variety of machines. DONE.
-    - Measure cross core communication cost on a variety of machines. DONE.
-    - uThreads webserver throughput and latency
-    - Golang thread. DONE.
+ - Synthetic benchmarks
+    1. Benchmark core oversubscription under preemptive kernel threading vs
+       Arachne threading.
+       - Two applications (perhaps two instances of a webserver, memcached, or
+         ramcloud)
+       - Test one case where we are oversubscribed and one case where we are
+         undersubscribed.
+    2. Benchmark 2 competing applications with load variations over time. How
+       quickly does Arachne move cores between competing applications?
+    3. Look at the tail latency curve for an service application (such as a
+       webserver (nginx?)) as you ramp up the number of cores.
+    4. μBenchmark for ramping up and ramping down
+        - A single dispatch thread creates threads at a Poisson arrival rate,
+        - Two Knobs:
+           1. Duration of thread's runtime.
+           2. Frequency of thread creation.
+        - Benchmark with a workloads with increasing & decrease average CPU load
+            - Measure how well Arachne tracks CPU load.
+            - Does Arachne scales unstably at various combinations of load?
 
-# Experiments
- - Evaluate performance effect of putting a worker thread and dispatch thread
-   on the same core to improve latency in the unloaded case.
+## Paper Writing
+ - First draft (March 21)
 
-# Questions to Answer
- - Why is limiting throughput in RAMCloud under Arachne?
- - What is increasing latency in RAMCLoud under Arachne?
- - What are the factors that contribute to the high cost of thread creations on
-   a multi-socket machine such as on CloudLab?
- - How much of Arachne's costs are accounted for by cache coherency?
+<hr>
 
-# Top priority items
- - P0: Tooling for cache performance understanding
- - P0: Understanding performance in RAMCloud benchmarks.
- - P1: Understanding microbenchmark performance on CloudLab machines.
- - P1: Design the interface with the core arbiter.
- - P2: Revising Thesis proposal.
- - P2: Start writing paper.
+# Completed Items
+
+## Project Components
+ - Priority implementation.
+
+## Benchmarks
+ - Nanobenchmarks.
+   - Cost of block & signal
+   - Cost of wait & notify
+   - Cost of thread creation
+   - Cost of no-opt yield
+   - Cost of yielding
+   - Arachne thread creation overheads vs basic cost of cross-core
+      communication.
+ - External & Comparison Benchmarks
+   - Raw pairwise cross-core communication cost.
+   - Measure Kernel Jitter on a variety of machines.
+   - Measure cross core communication cost on a variety of machines.
+   - Golang thread creation cost (same core)
+
+<hr>
+
+# Items unlikely to be done before deadline
+
+## Project Components
+ - Asynchronous IO
+    - Simplify the uThreads approach to be more efficient and clean for
+      Arachne's use case. DEFER.
+
+## Benchmarks
+ - uThreads webserver throughput and latency
