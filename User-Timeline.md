@@ -15,6 +15,7 @@
      - Ramp up detection.
      - Ramp down mechanism (including migration of long-running threads)
      - Ramp down detection
+ - Initial implementation by 3/6 (Policy will changed based on benchmarks)
 
 ## Core Arbiter Integration
  - *Before* 
@@ -28,16 +29,17 @@
        number of cores.
      - Arachne's main loop polls on `shouldReleaseCore()` and globally
        synchronizes to have one thread call `blockUntilCoreAvailable()`.
+ - Initial implementation by 3/10.
 
 ## Benchmarks
- - RAMCloud
+ - RAMCloud (Finish by 3/6)
     - ClusterPerf::writeThroughput.
         - How much greater write throughput can RAMCloud support with Arachne,
           and what are the remaining bottlenecks?
     - Indexing benchmarks
     - YCSB Workloads A and F
     - TPC-C
- - Synthetic benchmarks
+ - Synthetic benchmarks (Finish by 3/16)
     1. Benchmark core oversubscription under preemptive kernel threading vs
        Arachne threading.
        - Two applications (perhaps two instances of a webserver, memcached, or
