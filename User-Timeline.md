@@ -95,3 +95,6 @@
 
 ## Benchmarks
  - uThreads webserver throughput and latency
+
+## Performance Improvements
+ - Evaluate & Improve random number generation used for selecting cores to run on
