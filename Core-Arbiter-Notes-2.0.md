@@ -50,3 +50,29 @@ The thread can then inform the server that it's blocking and wait to receive a m
 * Is it reasonable for the client to throw a general exception whenever something in its communication with the server goes wrong?
 * There needs to be some sort of contract between the client and server for how often the client checks whether it needs to release cores. What is the relationship between the server's timeout and the client's polling interval?
 * What should we do if any of the message from the client to the server fail?
+
+# Arbitration Policy
+There are essentially two policy axes:
+1. How to divide exclusive cores (evenly or early bird gets the worm)
+2. Other threads running on unworthy core vs. not running at all
+
+## Must have, same priority
+* Early bird gets the worm; everyone else runs on unworthy core
+* Round robin gang scheduling
+* Make cores unexclusive
+* Even division of cores (others could either block or run on unworthy core)
+
+## Must have, different priorities
+* Give higher priority as many threads as possible, but lower priorities on unworthy core
+
+## Nice to have, same priority
+* Even division of cores; other threads don't unblock on unworthy core
+
+## Nice to have, different priorities
+* Starve lower priorities. If an application only asks for nice to have threads, this means that it might not run at all.
+* (Using the same policy as must have here would lead to contention on the unworthy core)
+
+## Related notes/questions
+* If a thread is running on the unworthy core we should communicate this to the application somehow. The easiest thing to do would be to have a special sentinel core ID value.
+* Should the arbiter communicate that there is contention?
+* What does the client return for the number of cores a process owns if it has threads running on the unworthy core?
