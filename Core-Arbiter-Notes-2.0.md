@@ -53,6 +53,7 @@ The thread can then inform the server that it's blocking and wait to receive a m
 
 # Arbitration Policy
 There are essentially two policy axes:
+
 1. How to divide exclusive cores (evenly or early bird gets the worm)
 2. Other threads running on unworthy core vs. not running at all
 
