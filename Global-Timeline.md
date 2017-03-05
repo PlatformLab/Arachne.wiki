@@ -2,7 +2,7 @@
 
 ## Project Components
 
-## Scaling number of cores
+## User Library: Scaling number of cores
  - *Before*
     - Arachne uses an over-eager heuristic for scaling up the number of cores,
       and never scales down.
@@ -33,7 +33,7 @@
      - Arbiter catches interrupt and cleans up all its state before exiting.
  - Done by 3/23
 
-## Core Arbiter Integration
+## User Library: Core Arbiter Integration
  - *Before* 
      - Arachne ramps up by creating kernel threads.
      - Arachne ramps down by returning from the main kernel thread function.
