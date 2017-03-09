@@ -76,7 +76,13 @@
  - Core Arbiter
      1. End-to-end latency of core request and running thread on core under two conditions:
          - Arbiter can grant core request immediately.
+             - One process, one thread. Repeatedly acquire and release core. (Implemented)
          - Arbiter can grant request, but first needs to preempt a core.
+             - Two processes (high and low priority), each with one thread (and one core available).
+                 - Low priority process starts with the core.
+                 - High priority process requests core, lower priority is preempted.
+                 - Two cases: low priority process is cooperative or uncooperative.
+                 - Measure how long it takes before the high priority process is running on a thread (shouldn't be much more than the preemption timeout)
      2. Check the performance of the arbiter when competing with other applications on the unmanaged core.
      3. Compare the throughput and latency of some application with and without the arbiter (preferably something whose performance scales with the number of cores)
 
