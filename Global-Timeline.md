@@ -22,7 +22,6 @@
      - Arbiter only supports a single priority level in requests from its clients.
  - *After*
      - Arbiter supports multiple priority levels, with different policies for must have vs. nice have threads and the same vs. different priority levels. (See the Core Arbiter page for details.)
- - Functional implementation of nice to have scheme by 3/9 (currently testing/debugging)
  - Add must have scheme by 3/16
  - If deemed necessary by benchmarks: add running some threads on the unmanaged core by 3/30 (a notification system should accompany this since well-behaved applications need to know if they're running on the unmanaged core)
 
@@ -90,6 +89,7 @@
 
 ## Project Components
  - Priority implementation.
+ - Core arbiter nice-to-have scheme.
 
 ## Benchmarks
  - Nanobenchmarks.
