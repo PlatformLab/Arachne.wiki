@@ -83,6 +83,7 @@
                  - High priority process requests core, lower priority is preempted.
                  - Two cases: low priority process is cooperative or uncooperative.
                  - Measure how long it takes before the high priority process is running on a thread (shouldn't be much more than the preemption timeout)
+             - Another case to consider: requesting thread on dedicated core vs. unmanaged core
      2. Check the performance of the arbiter when competing with other applications on the unmanaged core.
      3. Compare the throughput and latency of some application with and without the arbiter (preferably something whose performance scales with the number of cores)
 
