@@ -124,7 +124,7 @@
  - Core Arbiter
      - Round robin scheduling.
      - Consider hyper twins when making core assignments.
-     - 
+     - Server-side TimeTrace
 
 ## Benchmarks
  - uThreads webserver throughput and latency
