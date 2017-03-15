@@ -77,7 +77,7 @@
      1. End-to-end latency of core request and running thread on core under two conditions:
          - Arbiter can grant core request immediately.
              - One process, one thread. Repeatedly acquire and release core. (Implemented)
-         - Arbiter can grant request, but first needs to preempt a core.
+         - Arbiter can grant request, but first needs to preempt a core. (In progress)
              - Two processes (high and low priority), each with one thread (and one core available).
                  - Low priority process starts with the core.
                  - High priority process requests core, lower priority is preempted.
