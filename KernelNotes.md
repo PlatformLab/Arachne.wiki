@@ -27,6 +27,7 @@
     7. Set as the default kernel with grub.
        Edit `/etc/default/grub`, and use the full name, as below
        GRUB_DEFAULT="Advanced options for Debian GNU/Linux>Debian GNU/Linux, with Linux 3.16.39-hellosyscall+"
+       The list of valid strings is in `/boot/grub/grub.cfg`
        Run `sudo update-grub`
 
 ## Establishing shared-memory communication with UserSpace
