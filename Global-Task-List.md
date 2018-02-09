@@ -1,6 +1,7 @@
 ## Must-Haves for Paper
 
- - New benchmarks with other apps colocated // maybe Gradient Descent?
+ - Integrate Arachne into memcached
+    - New benchmarks with other apps colocated // maybe Gradient Descent?
  - Investigate behavior of background apps
  - Design & implement a new CorePolicy API and architecture
  - Unbreak the Synthetic benchmark·
