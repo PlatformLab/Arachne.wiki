@@ -2,15 +2,21 @@
 
  - Integrate Arachne into memcached
     - New benchmarks with other apps colocated // maybe Gradient Descent?
- - Investigate behavior of background apps
+ - Investigate behavior of background apps running with memcached-Arachne and RAMCloud-Arachne.
  - Design & implement a new CorePolicy API and architecture
  - Unbreak the Synthetic benchmark·
     - Peter commented out the portions that allowed us to set various
       parameters related to core scaling.
  - Fix the Arachne-RAMCloud-YCSB integration.
  - Re-run YCSB benchmarks and put results into the paper.
+ - Revise the paper to incorporate the memcached results
+ - Clean up Peter's bug fix for reducing the contexts scanned; one option is
+   simply to remove that optimization until we can come up with something
+   cleaner.
 
 ## Nice-to-have
+ - Refactor `CoreEstimator` to take a CoreList as an argument, and only do estimation across the cores specified therein. Estimation should be deferred if data for the specific CoreList was not previously collected.
+ - 
  - Change Core Arbiter's order of allocation and deallocation // May help with benchmarking easier
      - Always allocate the hypertwin to the same process.
      - When yielding cores, always yield in the same order we received a core.
