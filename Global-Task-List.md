@@ -1,27 +1,22 @@
 ## Must-Haves for Paper
-
  - Integrate Arachne into memcached
     - New benchmarks with other apps colocated // maybe Gradient Descent?
- - Investigate behavior of background apps running with memcached-Arachne and RAMCloud-Arachne.
- - Design & implement a new CorePolicy API and architecture
- - Unbreak the Synthetic benchmark·
-    - Peter commented out the portions that allowed us to set various
-      parameters related to core scaling.
+    - Current done with video processing as background
  - Fix the Arachne-RAMCloud-YCSB integration.
- - Re-run YCSB benchmarks and put results into the paper.
+    - Re-run YCSB benchmarks and put results into the paper.
  - Revise the paper to incorporate the memcached results
- - Clean up Peter's bug fix for reducing the contexts scanned; one option is
-   simply to remove that optimization until we can come up with something
-   cleaner.
 
 ## Nice-to-have
  - Refactor `CoreEstimator` to take a CoreList as an argument, and only do estimation across the cores specified therein. Estimation should be deferred if data for the specific CoreList was not previously collected.
- - 
  - Change Core Arbiter's order of allocation and deallocation // May help with benchmarking easier
      - Always allocate the hypertwin to the same process.
      - When yielding cores, always yield in the same order we received a core.
  - Investigate and try to optimize thread exit performance
  - Measure the cost of the random number generator
+ - Unbreak the Synthetic benchmark·
+    - Peter commented out the portions that allowed us to set various
+      parameters related to core scaling.
+ - Investigate behavior of background apps running with memcached-Arachne // Time permitting, RAMCloud-Arachne.
 
 ## Deferrable
  - Fix TLS issues in Arachne
@@ -43,3 +38,10 @@
  - Analyze all sources of latency in Arachne's operations.
  - Do latency & throughput comparisons against Golang's work-stealing load
    balancer, assuming that threads are created by a central dispatcher.
+
+## Done
+ - Design & implement a new CorePolicy API and architecture. DONE
+ - Clean up Peter's bug fix for reducing the contexts scanned; one option is
+   simply to remove that optimization until we can come up with something
+   cleaner.
+
