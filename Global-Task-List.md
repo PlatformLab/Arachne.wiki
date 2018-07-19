@@ -12,18 +12,20 @@
      - Always allocate the hypertwin to the same process.
      - When yielding cores, always yield in the same order we received a core.
  - Investigate and try to optimize thread exit performance
+ - RAMCloud latency numbers - why are they so much higher than we expect?
  - Measure the cost of the random number generator
  - Unbreak the Synthetic benchmark·
     - Peter commented out the portions that allowed us to set various
       parameters related to core scaling.
- - Investigate behavior of background apps running with memcached-Arachne // Time permitting, RAMCloud-Arachne.
+ - Investigate behavior of background apps running with memcached-Arachne // Time permitting, RAMCloud-Arachne
+     - Weird Linux scheduler behavior giving 75% of cores to memcached (some reviewer asked whether x264 had a nice value set.)
 
 ## Deferrable
  - Fix TLS issues in Arachne
  - Ensure that empty thread contexts which a core is polling on do not get
    swapped during thread migration.
  - Revisit the bug fixes that Peter implemented and see if there are cleaner solutions.
- - Re-run RAMCloud write throughput with the core arbiter running.
+
  - Run the synthetic application without the power of 2. Just make a random
    choice.
    - Evidence for the power of 2.
@@ -44,4 +46,5 @@
  - Clean up Peter's bug fix for reducing the contexts scanned; one option is
    simply to remove that optimization until we can come up with something
    cleaner.
+ - Re-run RAMCloud write throughput with the core arbiter running.
 
