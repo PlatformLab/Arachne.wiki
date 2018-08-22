@@ -1,16 +1,9 @@
 ## Must-Haves for Paper
- - Integrate Arachne into memcached
-    - New benchmarks with other apps colocated // maybe Gradient Descent?
-    - Current done with video processing as background
- - Fix the Arachne-RAMCloud-YCSB integration.
-    - Re-run YCSB benchmarks and put results into the paper.
- - Revise the paper to incorporate the memcached results
- - Thread-creation must have load-balancing 
+ - Thread-creation must have load-balancing included.
  - Resolve memory barrier issues around thread wakeup.
  - Run microbenchmarks with both idle and active hypertwins
 
 ## Nice-to-have
- - Refactor `CoreEstimator` to take a CoreList as an argument, and only do estimation across the cores specified therein. Estimation should be deferred if data for the specific CoreList was not previously collected.
  - Change Core Arbiter's order of allocation and deallocation // May help with benchmarking easier
      - Always allocate the hypertwin to the same process.
      - When yielding cores, always yield in the same order we received a core.
@@ -45,9 +38,14 @@
    balancer, assuming that threads are created by a central dispatcher.
 
 ## Done
- - Design & implement a new CorePolicy API and architecture. DONE
+ - Design & implement a new CorePolicy API and architecture.
  - Clean up Peter's bug fix for reducing the contexts scanned; one option is
    simply to remove that optimization until we can come up with something
    cleaner.
  - Re-run RAMCloud write throughput with the core arbiter running.
-
+ - Integrate Arachne into memcached
+    - Current done with video processing as background
+ - Fix the Arachne-RAMCloud-YCSB integration.
+    - Re-run YCSB benchmarks and put results into the paper.
+ - Revise the paper to incorporate the memcached results
+ - Refactor `CoreEstimator` to take a CoreList as an argument, and only do estimation across the cores specified therein. Estimation should be deferred if data for the specific CoreList was not previously collected.
