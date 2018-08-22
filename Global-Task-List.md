@@ -5,6 +5,8 @@
  - Fix the Arachne-RAMCloud-YCSB integration.
     - Re-run YCSB benchmarks and put results into the paper.
  - Revise the paper to incorporate the memcached results
+ - Thread-creation must have load-balancing 
+ - Resolve memory barrier issues around thread wakeup.
 
 ## Nice-to-have
  - Refactor `CoreEstimator` to take a CoreList as an argument, and only do estimation across the cores specified therein. Estimation should be deferred if data for the specific CoreList was not previously collected.
