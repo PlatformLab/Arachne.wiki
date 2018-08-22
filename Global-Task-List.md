@@ -7,6 +7,7 @@
  - Revise the paper to incorporate the memcached results
  - Thread-creation must have load-balancing 
  - Resolve memory barrier issues around thread wakeup.
+ - Run microbenchmarks with both idle and active hypertwins
 
 ## Nice-to-have
  - Refactor `CoreEstimator` to take a CoreList as an argument, and only do estimation across the cores specified therein. Estimation should be deferred if data for the specific CoreList was not previously collected.
