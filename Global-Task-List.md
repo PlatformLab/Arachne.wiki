@@ -1,7 +1,7 @@
 ## Must-Haves for Paper
  - Thread-creation must have load-balancing included.
- - Resolve memory barrier issues around thread wakeup.
  - Run microbenchmarks with both idle and active hypertwins
+ - Expand graphs and tables in paper
 
 ## Nice-to-have
  - Change Core Arbiter's order of allocation and deallocation // May help with benchmarking easier
@@ -38,6 +38,7 @@
    balancer, assuming that threads are created by a central dispatcher.
 
 ## Done
+ - Resolve memory barrier issues around thread wakeup. // Exchange has mfence semantics, trust in gcc
  - Design & implement a new CorePolicy API and architecture.
  - Clean up Peter's bug fix for reducing the contexts scanned; one option is
    simply to remove that optimization until we can come up with something
