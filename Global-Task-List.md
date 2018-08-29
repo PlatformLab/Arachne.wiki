@@ -2,17 +2,17 @@
  - Thread-creation must have load-balancing included.
  - Run microbenchmarks with both idle and active hypertwins
  - Expand graphs and tables in paper
+ - Investigate why memcached-A-NoArbiter performs worse than memcached
+ - Investigate why microbenchmarks got slower.
+
 
 ## Nice-to-have
- - Change Core Arbiter's order of allocation and deallocation // May help with benchmarking easier
+ - Finish new Core Arbiter implementation and replace measurements in paper.
      - Always allocate the hypertwin to the same process.
      - When yielding cores, always yield in the same order we received a core.
  - Investigate and try to optimize thread exit performance
  - RAMCloud latency numbers - why are they so much higher than we expect?
  - Measure the cost of the random number generator
- - Unbreak the Synthetic benchmark·
-    - Peter commented out the portions that allowed us to set various
-      parameters related to core scaling.
  - Investigate behavior of background apps running with memcached-Arachne // Time permitting, RAMCloud-Arachne
      - Weird Linux scheduler behavior giving 75% of cores to memcached (some reviewer asked whether x264 had a nice value set.)
 
