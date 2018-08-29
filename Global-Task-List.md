@@ -1,10 +1,10 @@
 ## Must-Haves for Paper
  - Thread-creation must have load-balancing included.
- - Run microbenchmarks with both idle and active hypertwins
- - Expand graphs and tables in paper
+ * Expand graphs and tables in paper
  - Investigate why memcached-A-NoArbiter performs worse than memcached
  - Investigate why microbenchmarks got slower.
-
+ - Decide what to do with Cilk -- e.g. find an older compiler that doesn't remove thread creations?
+ - Check whether x264 is running with a nice value set; if so, rerun experiments without nice.
 
 ## Nice-to-have
  - Finish new Core Arbiter implementation and replace measurements in paper.
@@ -13,8 +13,6 @@
  - Investigate and try to optimize thread exit performance
  - RAMCloud latency numbers - why are they so much higher than we expect?
  - Measure the cost of the random number generator
- - Investigate behavior of background apps running with memcached-Arachne // Time permitting, RAMCloud-Arachne
-     - Weird Linux scheduler behavior giving 75% of cores to memcached (some reviewer asked whether x264 had a nice value set.)
 
 ## Deferrable
  - Fix TLS issues in Arachne
@@ -50,3 +48,4 @@
     - Re-run YCSB benchmarks and put results into the paper.
  - Revise the paper to incorporate the memcached results
  - Refactor `CoreEstimator` to take a CoreList as an argument, and only do estimation across the cores specified therein. Estimation should be deferred if data for the specific CoreList was not previously collected.
+  - Run microbenchmarks with both idle and active hypertwins
