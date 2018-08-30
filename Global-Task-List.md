@@ -3,6 +3,7 @@
  * Expand graphs and tables in paper
  - Investigate why memcached-A-NoArbiter performs worse than memcached
  - Investigate why microbenchmarks got slower.
+ - Make sure figure 8 is consistent with Table 2.
  - Decide what to do with Cilk -- e.g. find an older compiler that doesn't remove thread creations?
  - Check whether x264 is running with a nice value set; if so, rerun experiments without nice.
  - Add a new line in Table 2 for thread exit turnaround time. Time from when one thread exits to the next thread starts.
