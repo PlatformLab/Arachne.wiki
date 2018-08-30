@@ -5,6 +5,7 @@
  - Investigate why microbenchmarks got slower.
  - Decide what to do with Cilk -- e.g. find an older compiler that doesn't remove thread creations?
  - Check whether x264 is running with a nice value set; if so, rerun experiments without nice.
+ - Add a new line in Table 2 for thread exit turnaround time. Time from when one thread exits to the next thread starts.
 
 ## Nice-to-have
  - Finish new Core Arbiter implementation and replace measurements in paper.
