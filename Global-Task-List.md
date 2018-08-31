@@ -8,6 +8,7 @@
  - Check whether x264 is running with a nice value set; if so, rerun experiments without nice.
     - Make sure we mention in the paper
  - Add a new line in Table 2 for thread exit turnaround time. Time from when one thread exits to the next thread starts.
+ - Fix the Shenango reference
 
 ## Nice-to-have
  - Finish new Core Arbiter implementation and replace measurements in paper.
