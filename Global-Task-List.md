@@ -1,6 +1,5 @@
 ## Must-Haves for Paper
  - Thread-creation must have load-balancing included.
- * Expand graphs and tables in paper
  - Investigate why memcached-A-NoArbiter performs worse than memcached
  - Investigate why microbenchmarks got slower.
  - Make sure figure 8 is consistent with Table 2.
@@ -53,3 +52,4 @@
  - Revise the paper to incorporate the memcached results
  - Refactor `CoreEstimator` to take a CoreList as an argument, and only do estimation across the cores specified therein. Estimation should be deferred if data for the specific CoreList was not previously collected.
   - Run microbenchmarks with both idle and active hypertwins
+  - Expand graphs and tables in paper
