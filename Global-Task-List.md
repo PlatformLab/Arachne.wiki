@@ -9,6 +9,7 @@
  - Add a new line in Table 2 for thread exit turnaround time. Time from when one thread exits to the next thread starts.
  - Fix the Shenango reference
  - Use the proper mechanism for the exclusive-thread-exit instead of the current hacks (reclaiming on demand). See board picture for ideas.
+ - Maintain a count of blocked threads and use numOccupied - numBlocked to determine load instead of just numOccupied. This will correct against the CoreLoadEstimator taking up a thread slot and being blocked most of the time.
 
 ## Nice-to-have
  - Finish new Core Arbiter implementation and replace measurements in paper.
