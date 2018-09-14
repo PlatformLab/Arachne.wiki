@@ -1,6 +1,6 @@
 ## Must-Haves for Paper
  - Thread-creation must have load-balancing included.
- - Investigate why memcached-A-NoArbiter performs worse than memcached
+ - Investigate why memcached-A-NoArbiter performs worse than memcached - Add the graph requested.
  - Investigate why microbenchmarks got slower.
  - Make sure figure 8 is consistent with Table 2.
  - Decide what to do with Cilk -- e.g. find an older compiler that doesn't remove thread creations?
