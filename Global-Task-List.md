@@ -6,6 +6,7 @@
  - Decide what to do with Cilk -- e.g. find an older compiler that doesn't remove thread creations?
  - Check whether x264 is running with a nice value set; if so, rerun experiments without nice.
     - Make sure we mention in the paper
+    - Rerun without nice.
  - Add a new line in Table 2 for thread exit turnaround time. Time from when one thread exits to the next thread starts.
  - Fix the Shenango reference
  - Use the proper mechanism for the exclusive-thread-exit instead of the current hacks (reclaiming on demand). See board picture for ideas.
