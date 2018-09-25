@@ -1,7 +1,5 @@
 ## Must-Haves for Paper
  - Thread-creation must have load-balancing included.
- - Make sure figure 8 is consistent with Table 2.
-
  - Fix the Shenango reference
  - Use the proper mechanism for the exclusive-thread-exit instead of the current hacks (reclaiming on demand). See board picture for ideas.
  - Maintain a count of blocked threads and use numOccupied - numBlocked to determine load instead of just numOccupied. This will correct against the CoreLoadEstimator taking up a thread slot and being blocked most of the time.
@@ -57,3 +55,4 @@
     - Make sure we mention in the paper
     - Rerun without nice.
  - Add a new line in Table 2 for thread exit turnaround time. Time from when one thread exits to the next thread starts.
+ - Make sure figure 2 is consistent with Table 2.
