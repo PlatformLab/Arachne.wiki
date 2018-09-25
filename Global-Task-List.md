@@ -1,12 +1,6 @@
 ## Must-Haves for Paper
  - Thread-creation must have load-balancing included.
- - Investigate why memcached-A-NoArbiter performs worse than memcached - Add the graph requested.
- - Investigate why microbenchmarks got slower.
  - Make sure figure 8 is consistent with Table 2.
- - Decide what to do with Cilk -- e.g. find an older compiler that doesn't remove thread creations?
- - Check whether x264 is running with a nice value set; if so, rerun experiments without nice.
-    - Make sure we mention in the paper
-    - Rerun without nice.
  - Add a new line in Table 2 for thread exit turnaround time. Time from when one thread exits to the next thread starts.
  - Fix the Shenango reference
  - Use the proper mechanism for the exclusive-thread-exit instead of the current hacks (reclaiming on demand). See board picture for ideas.
@@ -56,3 +50,9 @@
  - Refactor `CoreEstimator` to take a CoreList as an argument, and only do estimation across the cores specified therein. Estimation should be deferred if data for the specific CoreList was not previously collected.
   - Run microbenchmarks with both idle and active hypertwins
   - Expand graphs and tables in paper
+ - Investigate why memcached-A-NoArbiter performs worse than memcached - Add the graph requested.
+ - Investigate why microbenchmarks got slower.
+ - Decide what to do with Cilk -- e.g. find an older compiler that doesn't remove thread creations?
+ - Check whether x264 is running with a nice value set; if so, rerun experiments without nice.
+    - Make sure we mention in the paper
+    - Rerun without nice.
